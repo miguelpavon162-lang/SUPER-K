@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super K</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>🛒 SUPER K</h1>
+        <p>Tu despensa, más cerca de ti</p>
+    </header>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#productos">Productos</a>
+        <a href="#pedido">Pedidos</a>
+        <a href="#inventario">Inventario</a>
+    </nav>
+
+    <section id="inicio" class="bienvenida">
+        <h2>Bienvenidos a Super K</h2>
+        <p>Compra tus productos favoritos sin salir de casa.</p>
+        <a class="boton" href="#productos">Comprar ahora</a>
+    </section>
+
+    <section id="productos">
+        <h2>Nuestros productos</h2>
+
+        <input type="text" id="buscar"
+        placeholder="Buscar producto..."
+        oninput="mostrarProductos()">
+
+        <div id="catalogo" class="catalogo"></div>
+    </section>
+
+    <section id="pedido">
+        <h2>Carrito de compras</h2>
+
+        <ul id="carrito"></ul>
+
+        <h3>Total: $<span id="total">0</span></h3>
+
+        <h2>Datos del pedido</h2>
+
+        <input type="text" id="cliente"
+        placeholder="Nombre del cliente">
+
+        <input type="tel" id="telefono"
+        placeholder="Teléfono">
+
+        <select id="entrega">
+            <option value="tienda">Recoger en tienda</option>
+            <option value="domicilio">Entrega a domicilio</option>
+        </select>
+
+        <input type="text" id="direccion"
+        placeholder="Dirección de entrega">
+
+        <h3>Forma de pago</h3>
+
+        <select id="pago" onchange="calcularCambio()">
+            <option value="efectivo">Efectivo</option>
+            <option value="transferencia">Transferencia</option>
+        </select>
+
+        <input type="number" id="efectivo"
+        placeholder="Cantidad recibida"
+        oninput="calcularCambio()">
+
+        <p id="cambio"></p>
+
+        <button onclick="registrarVenta()">
+            Confirmar pedido
+        </button>
+
+        <p id="mensaje"></p>
+    </section>
+
+    <section id="inventario">
+        <h2>Control de inventario</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th>Precio</th>
+                    <th>Existencias</th>
+                </tr>
+            </thead>
+
+            <tbody id="tablaInventario"></tbody>
+        </table>
+
+        <h3>Agregar producto</h3>
+
+        <input type="text" id="nombreNuevo"
+        placeholder="Nombre del producto">
+
+        <input type="number" id="precioNuevo"
+        placeholder="Precio">
+
+        <input type="number" id="cantidadNueva"
+        placeholder="Cantidad">
+
+        <button onclick="agregarProducto()">
+            Guardar producto
+        </button>
+    </section>
+
+    <section>
+        <h2>Registro de ventas</h2>
+        <ul id="ventas"></ul>
+
+        <h3>Ventas acumuladas:
+            $<span id="ventaTotal">0</span>
+        </h3>
+    </section>
+
+    <footer>
+        <h3>SUPER K</h3>
+        <p>Tienda de abarrotes y servicio a domicilio</p>
+        <p>Proyecto universitario 2026</p>
+    </footer>
+
+    <script src="funciones.js"></script>
+
+</body>
+</html>
